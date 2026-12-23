@@ -384,6 +384,8 @@ async function garden(){
 }
 
 async function start(){
+  button.style.setProperty('--iris','url('+paintings.iris+')')
+  button.style.setProperty('--willow','url('+paintings.branch+')')
   let draw,seconds=0
   function fallback(){
     screenCanvas.hidden=true
@@ -398,24 +400,14 @@ async function start(){
     seconds=t
     draw(t)
     invitation.style.opacity=smooth(21.5,24,t)
+    invitation.inert=t<24
     invitation.setAttribute('aria-hidden',String(t<21.5))
   }
   window.addEventListener('resize',()=>show(seconds))
-  screenCanvas.addEventListener('webglcontextlost',()=>{fallback();show(24)})
+  screenCanvas.addEventListener('webglcontextlost',()=>{fallback();show(button.classList.contains('played')?24:0)})
   button.disabled=false
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let idleFrame,lastDraw=0
-  function idle(now){
-    if(!still.hidden||reduced.matches)return
-    if(now-lastDraw>=40){
-      draw(0)
-      lastDraw=now
-    }
-    idleFrame=requestAnimationFrame(idle)
-  }
-  idleFrame=requestAnimationFrame(idle)
   button.onclick=()=>{
-    cancelAnimationFrame(idleFrame)
     button.disabled=true
     button.classList.add('played')
     let previous

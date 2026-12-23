@@ -15,16 +15,33 @@ section{pointer-events:none;display:flex;flex-direction:column;justify-content:c
 h1{font-size:min(5.24vw,4.7dvh);margin:0;line-height:1.35}
 p{font-size:min(4.9vw,3.3dvh);margin:1.5dvh 0 0;letter-spacing:.063em}
 button{color:inherit;background:transparent;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-svg{position:absolute;bottom:max(9%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:clamp(54px,8vmin,72px);filter:drop-shadow(0 2px 8px #18363477);transition:opacity .7s}
-button:disabled svg,.played svg{opacity:0}
+button{background:radial-gradient(ellipse at 42% 34%,#b4b8ce,#719998 48%,#254e57);transition:opacity .85s}
+button::before,button::after{content:"";position:absolute;inset:0;background:var(--willow,none) left top/ min(54vw,55vh) auto no-repeat,var(--iris,none) right bottom/min(51vw,50vh) auto no-repeat}
+button::after{transform:scaleX(-1) scale(1.24);opacity:.8}
+svg{position:relative;z-index:1;width:clamp(110px,25vmin,185px);filter:drop-shadow(0 5px 12px #18363477)}
+button:disabled{cursor:wait}
+.played{opacity:0}
+.played:disabled{cursor:default}
+section{z-index:1}
+a{pointer-events:auto;color:ivory;font-size:clamp(14px,2.4dvh,21px);margin-top:2dvh;padding:.55em 1.15em;background:#173d3ecc;border:1px solid #fffff0aa;border-radius:2em;text-decoration:none}
+a:hover,a:focus-visible{background:#356663;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 button:focus-visible{outline:2px solid ivory;outline-offset:-5px}
 </style>
 <main>
 <div class="still" hidden></div>
 <canvas aria-label="Seerosenteich mit einer grünen Bogenbrücke in Monets Garten"></canvas>
-<section aria-hidden="true"><h1>ArtNight Klassik – Monet: Seerosen</h1><p>27. Januar 2027</p></section>
+<section aria-hidden="true" inert><h1>ArtNight Klassik – Monet: Seerosen</h1><p>27. Januar 2027</p>
+<a href="https://www.artnight.com/events/artnight-klassik-monet-seerosen-on-27-01-2027-in-hamburg-10101105540" target="_blank" rel="noopener noreferrer">Zur ArtNight in Hamburg ↗</a></section>
 <button aria-label="Fahrt starten" disabled>
-<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#163c3b99" stroke="ivory"/><path d="M25 19 Q23 18 23 21V39Q23 42 25 41L42 31Q44 30 42 29Z" fill="ivory"/></svg>
+<svg viewBox="0 0 60 60" aria-hidden="true">
+<filter id="brush"><feTurbulence baseFrequency=".17 .42" numOctaves="3" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4"/></filter>
+<g filter="url(#brush)">
+<circle cx="30" cy="30" r="26" fill="#265857" stroke="#f4dccc" stroke-width="1.5"/>
+<path d="M7 35A24 24 0 0 1 43 10" fill="none" stroke="#97bcb2" stroke-width="3"/>
+<path d="M54 23A25 25 0 0 1 15 50" fill="none" stroke="#baa7cf" stroke-width="2"/>
+<path d="M25 19 Q23 18 23 21V39Q23 42 25 41L42 31Q44 30 42 29Z" fill="ivory"/>
+</g></svg>
 </button>
 </main>
 <script src="three.min.js"></script>
