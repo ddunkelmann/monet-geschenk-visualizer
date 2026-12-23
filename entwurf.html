@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monets Garten</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#142725;color:#fff9e9;font-family:Georgia,serif}
+main{width:min(100vw,50svh);aspect-ratio:1/2;position:relative;container-type:inline-size;overflow:hidden;text-align:center}
+.bild,section{position:absolute;inset:0}
+.bild{background:url(garten.png) 0 center/303% auto no-repeat}
+.ufer{transform-origin:56% 26%}
+.mitte{background-position:50% center;transform-origin:65% 21%}
+.ende,.farbe{background-position:100% center;transform-origin:50% 38%}
+.mitte,.ende,.farbe,section{opacity:0}
+.farbe{clip-path:inset(23% 11% 47.8% 12.2%)}
+section{background:linear-gradient(transparent 52%,rgba(27,32,35,.89) 69%,rgba(27,32,35,.85) 81%,transparent 110%);padding-top:137cqw}
+h1{font-size:5.75cqw;line-height:1.3;margin:0}
+p{font-size:5.1cqw;letter-spacing:.045em;margin:4cqw 0}
+button{position:absolute;inset:0;width:100%;border:0;background:transparent;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid ivory;outline-offset:-4px}
+svg{position:absolute;width:10cqw;bottom:7cqw;left:45%;filter:drop-shadow(0 1px 4px #142725)}
+.fertig svg{display:none}
+</style>
+<main>
+  <div class="bild ufer"></div>
+  <div class="bild mitte"></div>
+  <div class="bild ende"></div>
+  <div class="bild farbe"></div>
+  <section aria-hidden="true">
+    <h1>ArtNight Klassik – Monet: Seerosen</h1>
+    <p>27. Januar 2027</p>
+  </section>
+  <button aria-label="Fahrt starten" disabled>
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="#162c2c99" stroke="currentColor"/>
+      <path d="M19 14L34 24L19 34Z" fill="currentColor"/>
+    </svg>
+  </button>
+</main>
+<script>
+const button = document.querySelector('button')
+const invitation = document.querySelector('section')
+const image = new Image()
+image.src = 'garten.png'
+image.decode().then(() => { button.disabled = false })
+
+button.onclick = async () => {
+  button.disabled = true
+  button.classList.add('fertig')
+  invitation.setAttribute('aria-hidden','true')
+  for (const animation of document.getAnimations()) animation.cancel()
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  function animate(selector, frames, start, duration, easing = 'ease-in-out') {
+    return document.querySelector(selector).animate(frames, {
+      delay: reduced ? 0 : start * 1000,
+      duration: reduced ? 0 : duration * 1000,
+      easing, fill: 'forwards'
+    })
+  }
+  const fade = {opacity:[0,1]}
+  animate('.ufer',{transform:['scale(1)','scale(1.15)']},0,10,'cubic-bezier(.42,0,.7,.56)')
+  animate('.mitte',fade,6,4)
+  animate('.mitte',{transform:['scale(1)','scale(1.14)']},5,12,'linear')
+  animate('.ende',fade,13,4)
+  for (const layer of ['.ende','.farbe']) {
+    animate(layer,{transform:['scale(1)','scale(1.075)']},12,9,'cubic-bezier(.3,.48,.58,1)')
+  }
+  // Keep the canvas in colour while the surrounding garden fades to grey.
+  animate('.farbe',fade,17,1)
+  animate('.ende',{filter:['grayscale(0) brightness(1)','grayscale(1) brightness(.6)']},20,3)
+  await animate('section',fade,21,3).finished
+  invitation.setAttribute('aria-hidden','false')
+  button.setAttribute('aria-label','Fahrt wiederholen')
+  button.disabled = false
+}
+</script>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#193c3c">
+<title>Monets Garten</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#193c3c;color:ivory;font-family:Georgia,serif}
+main,canvas,.still,section,button{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.still{width:min(100vw,55dvh);margin:auto;background:url(garten.png) left center/303% 100% no-repeat}
+.still.last{background-position:right center}
+.still.last::after{content:"";position:absolute;inset:0;background:inherit;filter:grayscale(1) brightness(.65);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,12% 23%,12% 52%,89% 52%,89% 23%,12% 23%)}
+section{pointer-events:none;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-top:51dvh;text-align:center;background:linear-gradient(transparent 48%,#151c2099 65%,#151c20cb 80%,#151c2044);opacity:0;text-shadow:0 2px 12px #112}
+h1{font-size:min(5.24vw,4.7dvh);margin:0;line-height:1.35}
+p{font-size:min(4.9vw,3.3dvh);margin:1.5dvh 0 0;letter-spacing:.063em}
+button{color:inherit;background:transparent;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+svg{position:absolute;bottom:max(9%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:clamp(54px,8vmin,72px);filter:drop-shadow(0 2px 8px #18363477);transition:opacity .7s}
+button:disabled svg,.played svg{opacity:0}
+button:focus-visible{outline:2px solid ivory;outline-offset:-5px}
+</style>
+<main>
+<div class="still" hidden></div>
+<canvas aria-label="Seerosenteich mit einer grünen Bogenbrücke in Monets Garten"></canvas>
+<section aria-hidden="true"><h1>ArtNight Klassik – Monet: Seerosen</h1><p>27. Januar 2027</p></section>
+<button aria-label="Fahrt starten" disabled>
+<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#163c3b99" stroke="ivory"/><path d="M25 19 Q23 18 23 21V39Q23 42 25 41L42 31Q44 30 42 29Z" fill="ivory"/></svg>
+</button>
+</main>
+<script src="three.min.js"></script>
+<script src="paint.js"></script>
+<script src="garden.js"></script>
+</html>
+
